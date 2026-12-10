@@ -24,7 +24,7 @@
     "@vscode/vsce": "^4.1.1",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.4.0",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.5.1",
     "react": "^19.3.1",
     "@types/react": "^19.3.3",
     "typescript": "^7.0.2"
