@@ -26,7 +26,7 @@
     "vscode-textmate": "^9.4.0",
     "js-yaml": "^5.5.0",
     "react": "^19.3.1",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "typescript": "^7.0.2"
   }
 }
