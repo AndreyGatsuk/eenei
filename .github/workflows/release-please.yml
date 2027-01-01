@@ -37,5 +37,7 @@ jobs:
       - name: Run required CI on the release branch
         if: steps.release.outputs.prs_created == 'true'
         env:
-          BRANCH: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
-        run: gh workflow run check.yml --ref "$BRANCH"
+          RELEASE_PR: ${{ steps.release.outputs.pr }}
+        run: |
+          branch=$(jq -er '.headBranchName | select(length > 0)' <<< "$RELEASE_PR")
+          gh workflow run check.yml --ref "$branch"
