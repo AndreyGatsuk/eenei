@@ -83,37 +83,22 @@ shows one comparison sample per theme.
 The extension ID is `AndreyGatsuk.eenei`, published by `AndreyGatsuk`. Sources live
 at `https://github.com/AndreyGatsuk/eenei`. Eenei is separate from Navigate.
 
-The release is deliberate: merging a commit or a Dependabot PR does not publish
-anything. The version in `vscode/package.json` is the source of truth.
+Use PRs into main. The required `check` job builds the extension before merge.
+Dependabot checks on Mondays at 09:00 Moscow time. Only grouped npm patches
+and sample React patch/minor updates are eligible for auto-merge. Review other
+minors, major bumps, security PRs and Actions changes manually.
 
-Use a patch release for fixes to colors, grammars or UI; a minor release for new
-palettes or features; and a major release for incompatible changes such as removing
-or renaming existing themes. Development dependency updates alone usually do not
-need an extension release.
+Use Conventional Commits in squash titles: `fix: improve Python contrast` for
+a patch or `feat: add a palette` for a minor. Use `chore:` for tooling.
+Release Please maintains a single PR with the changelog, release manifest
+and `vscode/package.json`. Review it every 2–4 weeks or sooner for urgent
+fixes. Leave it open until ready; merging it authorizes publication.
 
-For example, to prepare the next patch from 0.1.0:
-
-```sh
-npm version patch --prefix vscode --no-git-tag-version
-npm run check
-npm run package
-git add vscode/package.json
-git commit -m "Release 0.1.1"
-git push origin main
-```
-
-After the main CI passes, create and push the matching tag:
-
-```sh
-git tag v0.1.1
-git push origin v0.1.1
-```
-
-For the initial release, the manifest already contains 0.1.0, so use `v0.1.0`
-without bumping it first. The `release` workflow in `.github/workflows/publish.yml`
-verifies the version and that the commit is in main, runs checks, builds one VSIX,
-and creates a GitHub Release with `eenei.vsix` attached. Store jobs use that same
-artifact. Release notes are generated from the merged changes.
+Release Please creates the tag and GitHub Release and explicitly dispatches
+`publish.yml` on the tag. It also dispatches `check.yml` for bot-created PRs.
+Keep Actions PR creation, auto-merge and the required check enabled.
+The release workflow verifies the version and main ancestry, runs checks,
+builds one VSIX and attaches it to the release. Store jobs use that same artifact.
 
 A private repository can create GitHub Releases and share VSIX files with people
 who have repository access. Registry publishing is enabled separately, after the
