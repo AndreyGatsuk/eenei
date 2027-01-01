@@ -3,11 +3,29 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: daily
-    open-pull-requests-limit: 10
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Moscow
+    groups:
+      sample-react:
+        patterns: ["react", "@types/react"]
+        update-types: ["minor", "patch"]
+      tooling-patches:
+        patterns: ["*"]
+        update-types: ["patch"]
+      tooling-minors:
+        patterns: ["*"]
+        update-types: ["minor"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: daily
-    open-pull-requests-limit: 10
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Moscow
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

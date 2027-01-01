@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
         with:
           path: .cache/grammars
           key: vscode-grammars-${{ hashFiles('scripts/coverage/catalogs/vscode.json', 'scripts/grammars.js', 'scripts/grammar-cache.js') }}
+      - name: Verify extension and release versions match
+        run: node -e "require('node:assert/strict').equal(require('./vscode/package.json').version, require('./.release-please-manifest.json')['.'])"
       - run: npm ci
       - run: npm run report -- --no-editor --strict
       - name: Upload coverage report

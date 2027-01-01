@@ -1,0 +1,37 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    # Privileged event: never check out or execute code from the PR.
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: meta
+        with:
+          github-token: ${{ github.token }}
+      - name: Enable squash after required checks
+        if: >-
+          steps.meta.outputs.package-ecosystem == 'npm_and_yarn' &&
+          ((steps.meta.outputs.dependency-group == 'tooling-patches' &&
+            steps.meta.outputs.update-type == 'version-update:semver-patch') ||
+           (steps.meta.outputs.dependency-group == 'sample-react' &&
+            (steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+             steps.meta.outputs.update-type == 'version-update:semver-minor')))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA"
